@@ -1,0 +1,44 @@
+
+:root{
+  --bg:#fffdfc;
+  --card:#fff6fb;
+  --accent:#8ec5cf;
+  --accent2:#f2a2c0;
+  --text:#1f2a36;
+  --muted:#6b7280;
+  --ok:#147d64;
+  --warn:#9a3412;
+  --bad:#b91c1c;
+  --chip:#e8f3f5;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Thai',Arial,sans-serif;background:var(--bg);color:var(--text);margin:0}
+header{padding:20px;text-align:center;background:linear-gradient(120deg,#fdf2f8,#ecfeff)}
+h1{margin:0;font-size:1.9rem}
+.subtitle{margin:.3rem 0 0;color:var(--muted)}
+main{max-width:960px;margin:12px auto;padding:0 12px}
+.card{background:var(--card);border:1px solid #ffe2ee;border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 8px 16px rgba(151,127,135,0.08)}
+h2{margin-top:0;font-size:1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-weight:600;font-size:.95rem;gap:6px}
+input,select,button{font:inherit}
+input[type="number"],input[type="date"],select{padding:8px 10px;border-radius:10px;border:1px solid #e5e7eb;background:white}
+button{padding:10px 14px;border-radius:10px;border:1px solid #d1d5db;background:linear-gradient(120deg,#fdf4ff,#ecfeff);cursor:pointer}
+button:hover{filter:brightness(0.98)}
+.note{color:var(--muted);margin-top:-6px}
+.vax{display:grid;grid-template-columns:1fr auto;gap:8px;background:white;border:1px solid #f3d3e3;border-radius:12px;padding:10px;margin:8px 0}
+.vax-head{display:flex;align-items:center;gap:8px}
+.badge{background:var(--chip);border:1px dashed var(--accent);color:#134e4a;padding:2px 8px;border-radius:999px;font-size:.8rem}
+.small{font-size:.85rem;color:var(--muted)}
+.vax-body{grid-column:1/-1}
+.vax-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tooltip{border-bottom:1px dotted var(--muted);cursor:help}
+.kpill{padding:2px 6px;border-radius:999px;background:#eef6ff;border:1px solid #cfe3ff}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+.empty{color:var(--muted)}
+.actions{display:flex;justify-content:flex-end}
+@media print{
+  header,.actions,footer{display:none}
+  body{background:white}
+  .card{border:none;box-shadow:none}
+}

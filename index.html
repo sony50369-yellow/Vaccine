@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>วัคซีนตามช่วงอายุ - วัคซีน 2568</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ตัวช่วยนัดฉีดวัคซีน</h1>
+    <p class="subtitle">ใส่ <b>อายุ</b> และ <b>เพศ</b> เพื่อดูวัคซีนที่แนะนำ พร้อมคำนวณวันนัดเข็มถัดไป</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>ข้อมูลผู้รับบริการ</h2>
+      <div class="grid">
+        <label>อายุ (ปี): <input id="ageYears" type="number" min="0" placeholder="เช่น 2 หรือ 35"></label>
+        <label>อายุ (เดือน): <input id="ageMonths" type="number" min="0" max="11" placeholder="0–11"></label>
+        <label>เพศ:
+          <select id="sex">
+            <option value="ไม่ระบุ">ไม่ระบุ</option>
+            <option value="ชาย">ชาย</option>
+            <option value="หญิง">หญิง</option>
+          </select>
+        </label>
+        <label class="hint">วันที่รับบริการ: <input id="serviceDate" type="date" value="2025-08-29"></label>
+      </div>
+      <details>
+        <summary>ตัวเลือกเพิ่มเติม (ไม่บังคับ)</summary>
+        <div class="grid">
+          <label><input id="pregnant" type="checkbox"> ตั้งครรภ์</label>
+          <label><input id="immuno" type="checkbox"> ภูมิคุ้มกันบกพร่อง</label>
+        </div>
+      </details>
+      <button id="calcBtn">คำนวณวัคซีนที่แนะนำ</button>
+    </section>
+
+    <section class="card">
+      <h2>วัคซีนที่แนะนำตามช่วงอายุ</h2>
+      <p class="note">แสดงเฉพาะวัคซีนที่สามารถให้ได้ตามอายุที่ใส่ไว้</p>
+      <div id="vaccineList"></div>
+    </section>
+
+    <section class="card">
+      <h2>สรุปการฉีดวันนี้</h2>
+      <div id="selectionSummary" class="empty">ยังไม่ได้เลือกวัคซีน</div>
+      <div class="actions">
+        <button id="printBtn">พิมพ์แผ่นสรุป</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>การให้ร่วมกันของวัคซีนที่เลือก</h2>
+      <div id="compatInfo" class="empty">ยังไม่มีการเลือกวัคซีน</div>
+    </section>
+
+    <footer>
+      <p>ข้อมูลตารางอ้างอิง: แนวทางวัคซีนเด็กและผู้ใหญ่ พ.ศ. 2568 (ใส่รายละเอียด/อ้างอิงเต็มภายหลัง)</p>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
